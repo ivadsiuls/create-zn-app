@@ -1,0 +1,8 @@
+build/
+{{- if .Ember}}
+
+packages/
+.ember-patch/
+
+ember.lock
+{{- end}}

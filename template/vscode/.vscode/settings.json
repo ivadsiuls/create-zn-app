@@ -1,0 +1,38 @@
+{
+	"explorer.confirmDragAndDrop": false,
+	"explorer.compactFolders": false,
+
+	"explorer.fileNesting.enabled": true,
+	"explorer.fileNesting.patterns": {
+		"init.luau": "*.luau",
+		"*": "${basename}.*.${extname}"
+	},
+	"workbench.editor.customLabels.patterns": {
+		"**/init.luau": "${dirname}.luau"
+	},
+
+	"[lua]": {
+		"editor.defaultFormatter": "JohnnyMorganz.stylua",
+		"editor.formatOnSave": true,
+		"editor.formatOnSaveMode": "file"
+	},
+
+	"[luau]": {
+		"editor.defaultFormatter": "JohnnyMorganz.stylua",
+		"editor.formatOnSave": true,
+		"editor.formatOnSaveMode": "file"
+	},
+
+	"editor.tabSize": 4,
+	"editor.insertSpaces": false,
+
+	"luau-lsp.platform.type": "standard",
+	"luau-lsp.sourcemap.enabled": false,
+	"luau-lsp.sourcemap.autogenerate": false,
+	"luau-lsp.completion.imports.useConst": true{{if .Selene}},
+
+	"files.exclude": {
+		"zune.yml": true,
+		"selene.toml": true
+	}{{end}}
+}

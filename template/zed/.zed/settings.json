@@ -1,0 +1,46 @@
+{
+	"languages": {
+		"Luau": {
+			"tab_size": 4,
+			"hard_tabs": true
+		}
+	},
+	"lsp": {
+		"luau-lsp": {
+			"settings": {
+				"ext": {
+					"roblox": {
+						"enabled": false
+					}
+				},
+				"luau-lsp": {
+					"platform": {
+						"type": "standard"
+					},
+					"sourcemap": {
+						"enabled": false,
+						"autogenerate": false
+					},
+					"completion": {
+						"imports": {
+							"useConst": true
+						}
+					}
+				}
+			}
+		}
+	}{{if .Selene}},
+	"file_scan_exclusions": [
+		"**/.git",
+		"**/.svn",
+		"**/.hg",
+		"**/.jj",
+		"**/CVS",
+		"**/.DS_Store",
+		"**/Thumbs.db",
+		"**/.classpath",
+		"**/.settings",
+		"zune.yml",
+		"selene.toml"
+	]{{end}}
+}

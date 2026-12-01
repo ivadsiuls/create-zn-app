@@ -1,0 +1,5 @@
+[tools]
+zune = "Scythe-Technology/zune@0.5.9"
+{{- if .Selene}}
+selene = "Kampfkarren/selene@0.33.0"
+{{- end}}

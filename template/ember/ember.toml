@@ -1,0 +1,8 @@
+[target]
+environment = "zune"
+
+[dependencies]
+
+[scripts]
+dev = "zune run src/main.luau"
+build = "zune bundle src/main.luau src/**/*.luau --out=build/{{.Name}}"
