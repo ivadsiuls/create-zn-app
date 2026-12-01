@@ -1,6 +1,6 @@
 <h1 align="center">create-zn-app</h1>
 
-<p align="center">A small, opinionated CLI for creating basic Zune project boilerplate.</p>
+<p align="center">A small, opinionated CLI for creating basic Zune (and Seal) project boilerplate.</p>
 <p align="center">
 <code>rokit add --global ivadsiuls/create-zn-app</code>
 </p>
@@ -12,7 +12,7 @@
 
 <h2>What do you get?</h2>
 
-- [Zune](https://github.com/Scythe-Technology/zune)
+- [Zune](https://github.com/Scythe-Technology/zune) or [Seal](https://github.com/seal-runtime/seal)
 - [Selene](https://github.com/Kampfkarren/selene)
 - [Ember](https://emberpm.dev)
 - [Zed](https://zed.dev), [VS Code](https://code.visualstudio.com) and [EditorConfig](https://editorconfig.org) settings

@@ -29,10 +29,16 @@
 	"luau-lsp.platform.type": "standard",
 	"luau-lsp.sourcemap.enabled": false,
 	"luau-lsp.sourcemap.autogenerate": false,
-	"luau-lsp.completion.imports.useConst": true{{if .Selene}},
+	"luau-lsp.completion.imports.useConst": true{{if eq .Runtime "seal"}},
+	"luau-lsp.types.definitionFiles": {
+		"@seal": "./.seal/typedefs/globals.d.luau"
+	},
+	"luau-lsp.types.documentationFiles": ["./.seal/typedefs/docs.json"],
+	"luau-lsp.fflags.enableNewSolver": true,
+	"luau-lsp.fflags.enableByDefault": true{{end}}{{if .Selene}},
 
 	"files.exclude": {
-		"zune.yml": true,
+		"{{.Runtime}}.yml": true,
 		"selene.toml": true
 	}{{end}}
 }

@@ -1,0 +1,21 @@
+base: luau
+
+globals:
+  p:
+    any: true
+  pp:
+    any: true
+  dp:
+    any: true
+  ecall:
+    any: true
+  script:
+    any: true
+  channel:
+    any: true
+  _SEAL_VERSION:
+    any: true
+  _RUNTIME:
+    any: true
+  _LUAU:
+    any: true

@@ -1,4 +1,5 @@
-build/
+{{if eq .Runtime "seal"}}/{{.Name}}
+/{{.Name}}.exe{{else}}build/{{end}}
 {{- if .Ember}}
 
 packages/

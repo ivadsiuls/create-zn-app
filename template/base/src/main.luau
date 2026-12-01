@@ -1,1 +1,1 @@
-print("Hello, Zune!")
+print("Hello, {{if eq .Runtime "seal"}}Seal{{else}}Zune{{end}}!")

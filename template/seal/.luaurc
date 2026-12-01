@@ -1,0 +1,8 @@
+{
+	"languageMode": "strict",
+	"aliases": {
+		"std": "./.seal/typedefs/std/",
+		"interop": "./.seal/typedefs/interop/",
+		"extra": "./.seal/extra/"
+	}
+}

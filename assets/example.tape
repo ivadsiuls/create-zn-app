@@ -18,6 +18,10 @@ Type "create-zn-app"
 Sleep 500ms
 Enter
 
+Wait+Screen /Runtime/
+Sleep 1s
+Enter
+
 Wait+Screen /my-app/
 Sleep 1s
 Type "my-app"

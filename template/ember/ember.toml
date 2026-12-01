@@ -1,8 +1,13 @@
 [target]
-environment = "zune"
+environment = "{{.Runtime}}"
 
 [dependencies]
 
 [scripts]
+{{- if eq .Runtime "seal"}}
+dev = "seal run"
+build = "seal compile"
+{{- else}}
 dev = "zune run src/main.luau"
 build = "zune bundle src/main.luau src/**/*.luau --out=build/{{.Name}}"
+{{- end}}

@@ -9,7 +9,6 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"slices"
 	"strings"
 	"text/template"
 
@@ -20,6 +19,7 @@ import (
 var templateFiles embed.FS
 
 type Options struct {
+	Runtime string
 	Name    string
 	Editors []string
 	Selene  bool
@@ -29,6 +29,7 @@ type Options struct {
 
 func main() {
 	options := Options{
+		Runtime: "zune",
 		Editors: []string{"zed", "editorconfig"},
 		Selene:  true,
 		Ember:   true,
@@ -51,6 +52,15 @@ func main() {
 	})
 
 	form := huh.NewForm(
+		huh.NewGroup(
+			huh.NewSelect[string]().
+				Title("Runtime").
+				Options(
+					huh.NewOption("Zune", "zune"),
+					huh.NewOption("Seal", "seal"),
+				).
+				Value(&options.Runtime),
+		),
 		nameGroup,
 		huh.NewGroup(
 			huh.NewMultiSelect[string]().
@@ -64,7 +74,7 @@ func main() {
 				Value(&options.Editors),
 			huh.NewConfirm().
 				Title("Set up Selene?").
-				Description("Adds selene.toml, the Zune std, and Selene to rokit.toml").
+				Description("Adds selene.toml, a std for the runtime, and Selene to rokit.toml").
 				Value(&options.Selene),
 			huh.NewConfirm().
 				Title("Use Ember?").
@@ -93,8 +103,11 @@ func main() {
 
 	layers := []string{"base"}
 	layers = append(layers, options.Editors...)
+	if options.Runtime == "seal" {
+		layers = append(layers, "seal")
+	}
 	if options.Selene {
-		layers = append(layers, "selene")
+		layers = append(layers, "selene", "selene-"+options.Runtime)
 	}
 	if options.Ember {
 		layers = append(layers, "ember")
@@ -106,6 +119,16 @@ func main() {
 		}
 	}
 
+	installed := false
+	if options.Runtime == "seal" {
+		if err := setupSeal(dir); err != nil {
+			fmt.Fprintln(os.Stderr, "\nCouldn't generate Seal's typedefs:", err)
+			fmt.Fprintln(os.Stderr, "Run `rokit install`, then `seal setup project` in the project to add them.")
+		} else {
+			installed = true
+		}
+	}
+
 	if options.Git {
 		git := exec.Command("git", "init", "--quiet")
 		git.Dir = dir
@@ -114,15 +137,17 @@ func main() {
 		}
 	}
 
-	fmt.Printf("\nCreated %s. Next:\n  cd %s\n  rokit install\n", options.Name, dir)
+	fmt.Printf("\nCreated %s. Next:\n  cd %s\n", options.Name, dir)
+	if !installed {
+		fmt.Println("  rokit install")
+	}
 	if options.Ember {
 		fmt.Println("  embr install")
 		fmt.Println("  embr run dev")
+	} else if options.Runtime == "seal" {
+		fmt.Println("  seal run")
 	} else {
 		fmt.Println("  zune run src/main.luau")
-	}
-	if slices.Contains(options.Editors, "zed") {
-		fmt.Println("\nZed needs the Luau extension for the .zed settings to apply.")
 	}
 }
 
@@ -170,6 +195,31 @@ func copyLayer(layer string, dir string, options Options) error {
 
 		return os.WriteFile(target, output.Bytes(), 0o644)
 	})
+}
+
+func setupSeal(dir string) error {
+	install := exec.Command("rokit", "install")
+	install.Dir = dir
+	install.Stdin = os.Stdin
+	install.Stdout = os.Stdout
+	install.Stderr = os.Stderr
+	if err := install.Run(); err != nil {
+		return err
+	}
+
+	scratch := filepath.Join(dir, ".seal-setup")
+	if err := os.Mkdir(scratch, 0o755); err != nil {
+		return err
+	}
+	defer os.RemoveAll(scratch)
+
+	setup := exec.Command("seal", "setup", "custom", "--codebase", "project", "--editor", "zed", "--typedefs", "gen", "--git", "false")
+	setup.Dir = scratch
+	if output, err := setup.CombinedOutput(); err != nil {
+		return fmt.Errorf("%w\n%s", err, output)
+	}
+
+	return os.Rename(filepath.Join(scratch, ".seal"), filepath.Join(dir, ".seal"))
 }
 
 func fail(err error) {
